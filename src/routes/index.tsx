@@ -63,6 +63,11 @@ const benefits = [
   { icon: ShieldCheck, title: "Protect your rent", body: "Stay legally able to collect rent and renew your license." },
   { icon: BellRing, title: "Never miss a deadline", body: "We track your lead certificate and rental license dates." },
 ];
+const guides = [
+  { slug: "philadelphia-lead-safe-certificate", title: "Philadelphia lead-safe certificate: a landlord's guide", body: "Who needs one, how to check yours on the City's lead certification site, and how to renew." },
+  { slug: "philadelphia-lead-safe-certificate-renewal", title: "Philadelphia lead-safe certificate renewal", body: "The inspection, tenant access, City filing, and what to do if a unit fails." },
+  { slug: "philadelphia-rental-license-renewal", title: "Philadelphia rental license renewal checklist", body: "Everything L&I needs before you renew your rental license." },
+];
 const faqs: [string, string][] = [
   ...renewalFaqs,
   ["Are you the City of Philadelphia?", "No. Kept is a private company. We're not affiliated with the City. We help landlords handle city requirements."],
@@ -120,6 +125,11 @@ function Index() {
         <Section title="Why this matters" muted>
           <p className="text-xl">
             In Philadelphia, rentals built before 1978 need a valid lead-safe or lead-free certificate. When it lapses, landlords can't legally collect rent for that time or evict for unpaid rent, and the rental license can't be renewed. Most landlords don't realize it has expired.
+          </p>
+          <p className="mt-4 text-lg">
+            <Link to="/blog/$slug" params={{ slug: "philadelphia-lead-safe-certificate" }} className="font-semibold text-primary underline underline-offset-4 hover:no-underline">
+              Read our Philadelphia lead-safe certificate guide
+            </Link>
           </p>
         </Section>
 
@@ -195,7 +205,20 @@ function Index() {
           <LeadForm />
         </Section>
 
-        <Section title="Questions">
+        <Section title="Guides for Philadelphia landlords">
+          <ul className="space-y-4">
+            {guides.map((g) => (
+              <li key={g.slug} className="rounded-2xl border border-border bg-background p-6">
+                <Link to="/blog/$slug" params={{ slug: g.slug }} className="text-xl font-semibold text-primary underline-offset-4 hover:underline">
+                  {g.title}
+                </Link>
+                <p className="mt-1 text-muted-foreground">{g.body}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section title="Questions" muted>
           <Accordion type="single" collapsible>
             {faqs.map(([q, a]) => (
               <AccordionItem key={q} value={q}>
